@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+consistency_report.md
+.DS_Store

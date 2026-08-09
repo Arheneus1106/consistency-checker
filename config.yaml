@@ -1,0 +1,31 @@
+# ---------------------------------------------------------------------------
+# Consistency Checker configuration
+# ---------------------------------------------------------------------------
+# Folder (relative to repo root) that holds the .docx files to check.
+documents_folder: documents
+
+# File extensions to scan.
+extensions:
+  - .docx
+
+# Pattern used to work out a document's OWN identity from its filename.
+# Needs two capture groups:
+#   group 1 = the document "number" (e.g. 1, 2, 3...)
+#   group 2 = the version, optional (e.g. 1, 1.1, 2.0...)
+# Default matches filenames like:
+#   "Document 1.docx"  -> number=1, version=None
+#   "Document 1.1.docx"-> number=1, version=1.1
+#   "Doc-2 v3.docx"     -> number=2, version=3
+identity_pattern: '(?i)\b(?:document|doc)\s*#?\s*(\d+)(?:[\s._-]+v?(\d+(?:\.\d+)?))?'
+
+# Pattern used to find references to OTHER documents inside the body text
+# of every document. Same group structure as identity_pattern.
+# Keep this identical to identity_pattern unless your documents phrase
+# in-text references differently from filenames (e.g. "Doc. 1" vs "Document 1").
+reference_pattern: '(?i)\b(?:document|doc)\s*#?\s*(\d+)(?:[\s._-]+v?(\d+(?:\.\d+)?))?'
+
+# If true, a bare reference with no version (e.g. "Document 1") is treated as
+# an error whenever the current document has a version other than "none"/1.0.
+# This is what catches your exact scenario: Document 1 got renamed to
+# Document 1.1, but Document 2 still just says "Document 1".
+strict_bare_references: true
